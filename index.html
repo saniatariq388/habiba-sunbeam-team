@@ -1,50 +1,110 @@
 <!DOCTYPE html>
-<html>
+<html lang="ur">
 <head>
-  <title>My Perfect Day</title>
-  <style>
-    body { background: #FFF8E7; font-family: Arial; text-align: center; }
-    h1 { color: #FF8A65; }
-   .box { background: white; padding: 20px; margin: 20px; border-radius: 15px; }
-    button { padding: 10px; margin: 5px; border: none; border-radius: 10px; background: #FFD180; cursor: pointer; }
-    button:hover { background: #FFAB40;}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Todo App</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI',Arial,sans-serif; }
+  body { min-height:100vh; display:flex; flex-direction:column; background:url('https://images.template.net/567247/Kawaii-Cute-Background-Template-edit-online.webp') center/cover no-repeat fixed; }
+  header { text-align:center; padding:18px; color:#fff; background:rgba(0,0,0,.15); }
+  header h2 { font-size:20px; letter-spacing:1px; }
+  main { flex:1; display:flex; justify-content:center; align-items:center; padding:20px; }
+  .todo-container { background:#f9dbed; width:100%; max-width:420px; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.25); padding:25px; }
+  h1 { text-align:center; color:#0f2027; margin-bottom:20px; font-size:24px; }
+  .input-section { display:flex; gap:8px; margin-bottom:20px; }
+  #todoInput { flex:1; padding:12px; border:2px solid #ddd; border-radius:8px; font-size:15px; outline:none; }
+  #todoInput:focus { border-color:#2c5364; }
+  #addBtn { background:#f478b2; color:#fff; border:none; padding:0 20px; border-radius:8px; cursor:pointer; font-size:20px; font-weight:bold; }
+  #addBtn:hover { background:#ed4d98; }
+  ul { list-style:none; }
+  li { display:flex; justify-content:space-between; align-items:center; background:#f2f6f7; padding:12px 14px; margin-bottom:8px; border-radius:8px; font-size:15px; }
+  li span { flex:1; cursor:pointer; word-break:break-word; padding-right:10px; }
+  li.completed span { text-decoration:line-through; color:#999; }
+  .delete-btn { background:#a12e68; color:#fff; border:none; border-radius:6px; padding:6px 10px; cursor:pointer; font-size:13px; }
+  .delete-btn:hover { background:#9c2a5c; }
+  .empty-msg { text-align:center; color:#aaa; padding:20px 0; font-size:14px; }
+  .counter { text-align:center; color:#777; font-size:13px; margin-top:15px; }
+  footer { text-align:center; padding:14px; color:#eee; font-size:13px; background:rgba(0,0,0,.15); }
+  footer a { color:#7fd1c9; text-decoration:none; }
+</style>
 </head>
 <body>
 
-  <h1>🌞 Build Your Perfect Day 🌙</h1>
+<header>
+    <h2>☆Habiba's To-Do-List☆</h2>
+</header>
 
-  <div class="box">
-    <h2>Morning</h2>
-    <button onclick="addPlan('Chai + Paratha')">Chai + Paratha</button>
-    <button onclick="addPlan('Morning Walk')">Morning Walk</button>
-    <button onclick="addPlan('Sleep More')">Sleep More</button>
-  </div>
+<main>
+    <div class="todo-container">
+        <h1>MY PERFECT DAY</h1>
+        <div class="input-section">
+            <input type="text" id="todoInput" placeholder="Add New Task..." />
+            <button id="addBtn">+</button>
+        </div>
+        <ul id="todoList"></ul>
+        <p class="counter" id="counter"></p>
+    </div>
+</main>
 
-  <div class="box">
-    <h2>Afternoon</h2>
-    <button onclick="addPlan('Beach')">Beach</button>
-    <button onclick="addPlan('Pani Puri with Friends')">Pani Puri</button>
-    <button onclick="addPlan('Movie')">Movie</button>
-  </div>
+<footer>
+    &copy; 2026 Habiba Sunbeam | Made with ❤️
+</footer>
 
-  <div class="box">
-    <h2>Night</h2>
-    <button onclick="addPlan('Stargazing')">Stargazing</button>
-    <button onclick="addPlan('Netflix')">Netflix</button>
-    <button onclick="addPlan('BBQ')">BBQ</button>
-  </div>
+<script>
+    const todoInput = document.getElementById('todoInput');
+    const addBtn = document.getElementById('addBtn');
+    const todoList = document.getElementById('todoList');
+    const counter = document.getElementById('counter');
 
-  <h2>Your Perfect Day:</h2>
-  <p id="result">Click buttons above!</p>
+    let todos = [];
 
-  <script>
-    let myDay = [];
-    function addPlan(activity) {
-      myDay.push(activity);
-      document.getElementById("result").innerText = myDay.join(" → ");
+    function render() {
+        todoList.innerHTML = '';
+
+        if (todos.length === 0) {
+            todoList.innerHTML = '<p class="empty-msg">Add tasks for your Perfect Day! 🙂</p>';
+        }
+
+        todos.forEach((todo, index) => {
+            const li = document.createElement('li');
+            if (todo.completed) li.classList.add('completed');
+            li.innerHTML = `
+                <span onclick="toggleTodo(${index})">${todo.text}</span>
+                <button class="delete-btn" onclick="deleteTodo(${index})">Delete</button>
+            `;
+            todoList.appendChild(li);
+        });
+
+        const remaining = todos.filter(t => !t.completed).length;
+        counter.textContent = todos.length > 0 ? `${remaining} remaining tasks` : '';
     }
-  </script>
+
+    function addTodo() {
+        const text = todoInput.value.trim();
+        if (text === '') return;
+        todos.push({ text: text, completed: false });
+        todoInput.value = '';
+        render();
+    }
+
+    function toggleTodo(index) {
+        todos[index].completed = !todos[index].completed;
+        render();
+    }
+
+    function deleteTodo(index) {
+        todos.splice(index, 1);
+        render();
+    }
+
+    addBtn.addEventListener('click', addTodo);
+    todoInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') addTodo();
+    });
+
+    render();
+</script>
 
 </body>
 </html>
