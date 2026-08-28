@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Perfect Day</title>
+  <style>
+    body { background: #FFF8E7; font-family: Arial; text-align: center; }
+    h1 { color: #FF8A65; }
+   .box { background: white; padding: 20px; margin: 20px; border-radius: 15px; }
+    button { padding: 10px; margin: 5px; border: none; border-radius: 10px; background: #FFD180; cursor: pointer; }
+    button:hover { background: #FFAB40; }
+  </style>
+</head>
+<body>
+
+  <h1>🌞 Build Your Perfect Day 🌙</h1>
+
+  <div class="box">
+    <h2>Morning</h2>
+    <button onclick="addPlan('Chai + Paratha')">Chai + Paratha</button>
+    <button onclick="addPlan('Morning Walk')">Morning Walk</button>
+    <button onclick="addPlan('Sleep More')">Sleep More</button>
+  </div>
+
+  <div class="box">
+    <h2>Afternoon</h2>
+    <button onclick="addPlan('Beach')">Beach</button>
+    <button onclick="addPlan('Pani Puri with Friends')">Pani Puri</button>
+    <button onclick="addPlan('Movie')">Movie</button>
+  </div>
+
+  <div class="box">
+    <h2>Night</h2>
+    <button onclick="addPlan('Stargazing')">Stargazing</button>
+    <button onclick="addPlan('Netflix')">Netflix</button>
+    <button onclick="addPlan('BBQ')">BBQ</button>
+  </div>
+
+  <h2>Your Perfect Day:</h2>
+  <p id="result">Click buttons above!</p>
+
+  <script>
+    let myDay = [];
+    function addPlan(activity) {
+      myDay.push(activity);
+      document.getElementById("result").innerText = myDay.join(" → ");
+    }
+  </script>
+
+</body>
+</html>
